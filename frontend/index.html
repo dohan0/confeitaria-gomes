@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confeitaria Gomes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .hero { margin-top:62px; min-height:90vh; background:linear-gradient(160deg,var(--brown-deep),var(--brown-dark) 55%,var(--brown-mid)); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  .hero-glow { position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(201,151,58,.1),transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); animation:float 5s ease-in-out infinite; }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:3rem 2rem; animation:fadeUp 1s ease both; }
+  .hero-tagline { font-family:'Cormorant Garamond',serif; font-size:.85rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold-light); font-style:italic; margin-bottom:1rem; }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,6vw,4.5rem); font-weight:700; color:var(--cream); line-height:1.1; margin-bottom:1rem; }
+  .hero-title em { color:var(--gold-light); font-style:italic; }
+  .hero-subtitle { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--cream-dark); max-width:480px; margin:0 auto 2.5rem; line-height:1.7; }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .categories-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1.2rem; max-width:800px; margin:0 auto; }
+  .category-card { background:var(--cream); border:1px solid var(--cream-dark); border-radius:14px; padding:1.5rem 1rem; text-align:center; cursor:pointer; transition:all .35s; }
+  .category-card:hover { transform:translateY(-6px); box-shadow:0 12px 30px var(--shadow); border-color:var(--gold); background:var(--brown-deep); color:var(--gold-light); }
+  .about-section { background:linear-gradient(160deg,var(--brown-deep),var(--brown-dark)); padding:6rem 2rem; }
+  .about-inner { max-width:1000px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .about-emblem { width:200px; height:200px; border-radius:50%; border:3px solid var(--gold); background:radial-gradient(circle at 35% 35%,var(--brown-mid),var(--brown-deep)); display:flex; align-items:center; justify-content:center; font-size:5.5rem; margin:0 auto 1.5rem; box-shadow:0 0 50px rgba(201,151,58,.2); animation:float 5s ease-in-out infinite; }
+  .about-stats { display:flex; gap:2rem; justify-content:center; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold-light); font-weight:700; text-align:center; }
+  .stat-label { font-size:.68rem; color:var(--cream-dark); letter-spacing:2px; text-transform:uppercase; text-align:center; }
+  .about-text .section-label,.about-text .section-title { text-align:left; }
+  .about-text .section-title { color:var(--cream); }
+  .about-text .section-title em { color:var(--gold-light); }
+  .about-body { color:rgba(253,246,236,.75); font-family:'Cormorant Garamond',serif; font-size:1.05rem; line-height:1.9; margin-bottom:1.5rem; }
+  @media(max-width:768px) { .about-inner { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">Artesanal · Tradicional · Com Amor</p>
+    <h1 class="hero-title">Feito com <em>paixão,</em><br>entregue com carinho</h1>
+    <p class="hero-subtitle">Bolos artesanais, pães fresquinhos e doces que fazem parte das suas memórias mais doces.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('produtosSection').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
+      <a href="login.html" class="btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center">Seja um Cliente</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="section" style="background:var(--white)">
+  <p class="section-label">Explore nosso menu</p>
+  <h2 class="section-title">Nossas <em>Categorias</em></h2>
+  <div class="categories-grid" id="categoriasGrid">
+    <p style="text-align:center;color:var(--text-mid);grid-column:1/-1">Carregando...</p>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="section" id="produtosSection" style="background:var(--cream-dark)">
+  <p class="section-label">Fresquinhos hoje</p>
+  <h2 class="section-title">Nossos <em>Produtos</em></h2>
+  <p class="section-desc">Cada item preparado com ingredientes selecionados e muito amor.</p>
+  <div class="products-grid" id="produtosGrid"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="about-section" id="sobre">
+  <div class="about-inner">
+    <div style="text-align:center">
+      <div class="about-emblem">👩‍🍳</div>
+      <div class="about-stats">
+        <div><div class="stat-num">12+</div><div class="stat-label">Anos</div></div>
+        <div><div class="stat-num">2k+</div><div class="stat-label">Clientes</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-label">Satisfação</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Nossa história</p>
+      <h2 class="section-title">A <em>Confeiteira</em></h2>
+      <p class="about-body">Roberta Gomes começou sua jornada na cozinha da avó, aprendendo receitas passadas de geração em geração. Cada bolo conta uma história. Cada pão carrega o calor do forno artesanal.</p>
+      <a href="sobre.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">Conhecer a história</a>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DETALHE -->
+<div class="modal-overlay" id="detalheModal" onclick="if(event.target.id==='detalheModal')closeModal('detalheModal')">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <h3 class="modal-title">Detalhes do Produto</h3>
+      <button class="modal-close" onclick="closeModal('detalheModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detalheContent"></div>
+  </div>
+</div>
+
+<div id="footerMount"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

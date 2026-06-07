@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre a Confeiteira — Confeitaria Gomes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ── HERO ── */
+  .sobre-hero {
+    margin-top: 62px;
+    min-height: 60vh;
+    background: linear-gradient(160deg, var(--brown-deep), var(--brown-dark) 55%, var(--brown-mid));
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: rgba(201,151,58,.12); animation: float 6s ease-in-out infinite;
+  }
+  .p1 { width:300px; height:300px; top:-80px; left:-80px; animation-delay:0s; }
+  .p2 { width:200px; height:200px; bottom:-60px; right:-60px; animation-delay:2s; }
+  .p3 { width:120px; height:120px; top:40%; right:15%; animation-delay:4s; }
+
+  .sobre-hero-inner {
+    position: relative; z-index: 2; text-align: center;
+    padding: 4rem 2rem; animation: fadeUp 1s ease both;
+  }
+  .hero-badge {
+    display: inline-block; border: 1px solid rgba(232,185,106,.4);
+    border-radius: 50px; padding: 6px 20px; margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif; font-size: .82rem;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); font-style: italic;
+  }
+  .sobre-hero-inner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700; color: var(--cream); line-height: 1.1; margin-bottom: 1.2rem;
+  }
+  .sobre-hero-inner h1 em { color: var(--gold-light); font-style: italic; }
+  .sobre-hero-inner p {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: rgba(253,246,236,.75); max-width: 500px; margin: 0 auto; line-height: 1.8;
+  }
+
+  /* ── AVATAR FLUTUANTE ── */
+  .avatar-section {
+    background: var(--white); padding: 0 2rem; display: flex;
+    justify-content: center; margin-top: -60px; position: relative; z-index: 10;
+  }
+  .avatar-card {
+    background: var(--white); border-radius: 24px; border: 1px solid var(--cream-dark);
+    box-shadow: 0 20px 60px var(--shadow-deep);
+    padding: 2.5rem 3rem; text-align: center; max-width: 380px; width: 100%;
+  }
+  .avatar-orb {
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--brown-mid), var(--brown-deep));
+    border: 4px solid var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; margin: 0 auto 1.2rem;
+    box-shadow: 0 0 60px rgba(201,151,58,.3), 0 0 0 8px rgba(201,151,58,.08);
+    animation: float 5s ease-in-out infinite;
+  }
+  .avatar-name {
+    font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--brown-deep); margin-bottom: .2rem;
+  }
+  .avatar-role {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: var(--gold); font-style: italic; letter-spacing: 1px;
+  }
+  .avatar-tags { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .tag {
+    background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 50px;
+    padding: 4px 14px; font-size: .68rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-mid);
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: linear-gradient(135deg, var(--brown-deep), var(--brown-dark));
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    padding: 3rem 2rem;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+    gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+  }
+  .stat-item { border-right: 1px solid rgba(201,151,58,.2); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem;
+    color: var(--gold-light); font-weight: 700; line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .stat-label { font-size: .68rem; color: rgba(253,246,236,.6); letter-spacing: 3px; text-transform: uppercase; }
+
+  /* ── HISTÓRIA ── */
+  .historia-section { background: var(--cream); padding: 6rem 2rem; }
+  .historia-inner { max-width: 900px; margin: 0 auto; }
+  .historia-intro {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    color: var(--brown-mid); text-align: center; line-height: 1.8;
+    margin-bottom: 4rem; font-style: italic;
+    border-left: 4px solid var(--gold); padding-left: 1.5rem; text-align: left;
+  }
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 14px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -40px; top: 4px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; box-shadow: 0 0 0 4px rgba(201,151,58,.15);
+  }
+  .timeline-year {
+    font-family: 'Cormorant Garamond', serif; font-size: .78rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; font-style: italic;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    color: var(--brown-deep); margin-bottom: .5rem;
+  }
+  .timeline-body {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+    color: var(--text-mid); line-height: 1.8;
+  }
+
+  /* ── FILOSOFIA ── */
+  .filosofia-section {
+    background: linear-gradient(160deg, var(--brown-deep), var(--brown-dark) 60%, var(--brown-mid));
+    padding: 6rem 2rem;
+  }
+  .filosofia-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1.5rem; max-width: 1000px; margin: 3rem auto 0;
+  }
+  .filosofia-card {
+    background: rgba(253,246,236,.06); border: 1px solid rgba(201,151,58,.2);
+    border-radius: 20px; padding: 2rem 1.5rem; text-align: center;
+    transition: all .4s; cursor: default;
+  }
+  .filosofia-card:hover {
+    background: rgba(253,246,236,.1); transform: translateY(-6px);
+    border-color: rgba(201,151,58,.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
+  }
+  .filosofia-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .filosofia-title {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    color: var(--gold-light); margin-bottom: .7rem;
+  }
+  .filosofia-desc {
+    font-family: 'Cormorant Garamond', serif; font-size: .98rem;
+    color: rgba(253,246,236,.7); line-height: 1.7;
+  }
+
+  /* ── DEPOIMENTOS ── */
+  .depoimentos-section { background: var(--white); padding: 6rem 2rem; }
+  .depoimentos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 1.5rem; max-width: 1000px; margin: 3rem auto 0;
+  }
+  .depoimento-card {
+    background: var(--cream); border-radius: 20px; padding: 2rem;
+    border: 1px solid var(--cream-dark); position: relative;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .depoimento-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+  .depo-quote {
+    font-size: 3rem; color: var(--gold-light); line-height: .8;
+    font-family: 'Playfair Display', serif; margin-bottom: .5rem;
+  }
+  .depo-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+    color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem; font-style: italic;
+  }
+  .depo-stars { color: var(--gold); font-size: .85rem; margin-bottom: .5rem; }
+  .depo-author { font-family: 'Raleway', sans-serif; font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brown-mid); font-weight: 600; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--brown-deep), var(--brown-warm));
+    padding: 5rem 2rem; text-align: center;
+    border-top: 3px solid var(--gold);
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.8rem);
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  .cta-section h2 em { color: var(--gold-light); font-style: italic; }
+  .cta-section p {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: rgba(253,246,236,.75); max-width: 460px; margin: 0 auto 2.5rem; line-height: 1.8;
+  }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(201,151,58,.2); padding-bottom: 1rem; }
+    .stat-item:last-child { border-bottom: none; }
+    .avatar-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+
+<!-- HERO -->
+<section class="sobre-hero">
+  <div class="hero-particles">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+  </div>
+  <div class="sobre-hero-inner">
+    <div class="hero-badge">Nossa história · Com amor</div>
+    <h1>Conheça a <em>Confeiteira</em></h1>
+    <p>Por trás de cada bolo há uma história, uma memória e muito carinho. Conheça quem faz tudo isso acontecer.</p>
+  </div>
+</section>
+
+<!-- AVATAR CARD -->
+<section class="avatar-section">
+  <div class="avatar-card reveal">
+    <div class="avatar-orb">👩‍🍳</div>
+    <div class="avatar-name">Roberta Gomes</div>
+    <div class="avatar-role">Mestre Confeiteira · Fundadora</div>
+    <div class="avatar-tags">
+      <span class="tag">Artesanal</span>
+      <span class="tag">Tradicional</span>
+      <span class="tag">12+ Anos</span>
+      <span class="tag">Premiada</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Anos de paixão</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">2k+</div>
+      <div class="stat-label">Clientes felizes</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Satisfação</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Receitas criadas</div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA TIMELINE -->
+<section class="historia-section">
+  <div class="historia-inner">
+    <p class="section-label">Quem sou eu</p>
+    <h2 class="section-title" style="margin-bottom:2rem">Minha <em>Trajetória</em></h2>
+
+    <blockquote class="historia-intro reveal">
+      "Cozinhar é o meu jeito de dizer que me importo. Cada bolo é uma carta de amor para quem vai receber."
+    </blockquote>
+
+    <div class="timeline">
+  <div class="timeline-item reveal">
+    <div class="timeline-dot">👵</div>
+    <div class="timeline-year">A Origem</div>
+    <div class="timeline-title">Aprendi sozinha com livros de receitas</div>
+    <div class="timeline-body">
+      Tudo começou através de livros de receitas que eu comprava e estudava por conta própria. Foi assim que aprendi a fazer bolos, pães e roscas, desenvolvendo minhas receitas com dedicação, prática e muito carinho.
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="timeline-dot">📚</div>
+    <div class="timeline-year">O Aprimoramento</div>
+    <div class="timeline-title">Sempre buscando aprender mais</div>
+    <div class="timeline-body">
+      Depois de já produzir meus produtos, decidi fazer um curso de confeitaria para aperfeiçoar minhas técnicas. O curso me ajudou a ganhar ainda mais conhecimento e confiança para oferecer produtos cada vez melhores.
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="timeline-dot">🏠</div>
+    <div class="timeline-year">O Começo</div>
+    <div class="timeline-title">Transformando um talento em trabalho</div>
+    <div class="timeline-body">
+      Em um momento em que precisei de uma renda extra, comecei a vender bolos, pães e roscas nos fins de semana. Os primeiros pedidos vieram de amigos e conhecidos, que acreditaram no meu trabalho desde o início.
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="timeline-dot">💖</div>
+    <div class="timeline-year">O Reconhecimento</div>
+    <div class="timeline-title">A confiança dos clientes</div>
+    <div class="timeline-body">
+      Com o tempo, os clientes começaram a recomendar meus produtos para outras pessoas. O famoso boca a boca fez com que cada vez mais famílias conhecessem meu trabalho e passassem a fazer parte dessa história.
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="timeline-dot">✨</div>
+    <div class="timeline-year">Hoje</div>
+    <div class="timeline-title">Cada pedido feito com carinho</div>
+    <div class="timeline-body">
+      Hoje continuo trabalhando de forma independente, cuidando pessoalmente de cada etapa da produção. Além dos produtos artesanais, preparo cada entrega com atenção especial, utilizando embalagens cuidadosas e mensagens escritas à mão para tornar cada pedido ainda mais especial.
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- FILOSOFIA -->
+<section class="filosofia-section">
+  <p class="section-label" style="color:var(--gold-light)">O que nos guia</p>
+  <h2 class="section-title" style="color:var(--cream);margin-bottom:.5rem">Nossa <em>Filosofia</em></h2>
+  <p class="section-desc" style="color:rgba(253,246,236,.65)">Os valores que estão em cada receita que preparamos.</p>
+  <div class="filosofia-grid">
+    <div class="filosofia-card reveal">
+      <div class="filosofia-icon">🌿</div>
+      <div class="filosofia-title">Ingredientes Selecionados</div>
+      <div class="filosofia-desc">Escolhemos fornecedores locais e ingredientes naturais. Sem conservantes. Sem atalhos. Só o que a natureza oferece de melhor.</div>
+    </div>
+    <div class="filosofia-card reveal">
+      <div class="filosofia-icon">❤️</div>
+      <div class="filosofia-title">Feito com Amor</div>
+      <div class="filosofia-desc">Cada produto é preparado com cuidado genuíno. Acreditamos que o sentimento de quem faz se transfere para o sabor do que você come.</div>
+    </div>
+    <div class="filosofia-card reveal">
+      <div class="filosofia-icon">🕐</div>
+      <div class="filosofia-title">Respeito ao Tempo</div>
+      <div class="filosofia-desc">Não apressamos fermentações, não cortamos tempos de forno. O pão que sai fresquinho exige respeitar o ritmo da massa.</div>
+    </div>
+    <div class="filosofia-card reveal">
+      <div class="filosofia-icon">🤝</div>
+      <div class="filosofia-title">Relação com o Cliente</div>
+      <div class="filosofia-desc">Você não é um número de pedido. Sabemos o seu nome, sua história e o que você gosta. Esse cuidado faz toda a diferença.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos-section">
+  <p class="section-label">O que dizem</p>
+  <h2 class="section-title">Vozes dos <em>Clientes</em></h2>
+  <div class="depoimentos-grid">
+    <div class="depoimento-card reveal">
+      <div class="depo-quote">"</div>
+      <p class="depo-text">O bolo de casamento da Roberta foi o destaque da festa. Todo mundo perguntou quem fez. É uma arte!</p>
+      <div class="depo-stars">★★★★★</div>
+      <div class="depo-author">Ana Paula · Cliente há 4 anos</div>
+    </div>
+    <div class="depoimento-card reveal">
+      <div class="depo-quote">"</div>
+      <p class="depo-text">Minha filha pediu um bolo igual todos os aniversários. A Confeitaria Gomes virou parte da nossa família.</p>
+      <div class="depo-stars">★★★★★</div>
+      <div class="depo-author">Carlos Silva · Cliente há 6 anos</div>
+    </div>
+    <div class="depoimento-card reveal">
+      <div class="depo-quote">"</div>
+      <p class="depo-text">O pão de fermentação natural é o melhor que já comi na vida. Compro toda semana sem exceção.</p>
+      <div class="depo-stars">★★★★★</div>
+      <div class="depo-author">Mariana Costa · Cliente há 2 anos</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Pronta para <em>experimentar?</em></h2>
+  <p>Venha conhecer nossos produtos fresquinhos. Cada mordida conta uma história.</p>
+  <div class="cta-btns">
+    <a href="cardapio.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px">🎂 Ver Cardápio</a>
+    <a href="index.html" class="btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px">🏠 Página Inicial</a>
+  </div>
+</section>
+
+<div id="footerMount"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script>
+  // Header
+  renderHeader('sobre');
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

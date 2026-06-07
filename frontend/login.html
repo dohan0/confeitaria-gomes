@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Confeitaria Gomes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background:linear-gradient(160deg,var(--brown-deep),var(--brown-dark) 60%,var(--brown-mid)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem; }
+  .login-card { background:var(--white); border-radius:24px; padding:2.5rem; width:100%; max-width:420px; box-shadow:0 40px 80px rgba(0,0,0,.4); }
+  .login-logo { text-align:center; margin-bottom:1.8rem; }
+  .login-logo-icon { width:60px; height:60px; border-radius:50%; border:2px solid var(--gold); background:radial-gradient(circle,var(--brown-mid),var(--brown-deep)); display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto .8rem; }
+  .login-logo-text { font-family:'Playfair Display',serif; font-size:1.2rem; letter-spacing:3px; text-transform:uppercase; color:var(--brown-deep); }
+  .login-logo-text span { color:var(--gold); }
+  .tabs { display:flex; border-radius:10px; overflow:hidden; border:1px solid var(--cream-dark); margin-bottom:1.8rem; }
+  .tab-btn { flex:1; padding:10px; background:var(--cream); border:none; cursor:pointer; font-family:'Raleway',sans-serif; font-size:.75rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-mid); transition:all .3s; }
+  .tab-btn.active { background:var(--brown-deep); color:var(--gold-light); }
+  .login-footer { text-align:center; margin-top:1rem; font-size:.82rem; color:var(--text-mid); }
+  .login-footer a { color:var(--gold); text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="login-card">
+  <div class="login-logo">
+    <div class="login-logo-icon">🎂</div>
+    <div class="login-logo-text">Confeitaria <span>Gomes</span></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+    <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Criar Conta</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginForm">
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input type="email" class="form-input" id="loginEmail" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input type="password" class="form-input" id="loginSenha" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-full" onclick="doLogin()">Entrar</button>
+    <div class="login-footer"><a href="index.html">← Voltar para a loja</a></div>
+  </div>
+
+  <!-- CADASTRO -->
+  <div id="registerForm" style="display:none">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nome</label>
+        <input type="text" class="form-input" id="regNome" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Telefone</label>
+        <input type="tel" class="form-input" id="regTelefone" placeholder="(11) 99999-0000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input type="email" class="form-input" id="regEmail" placeholder="seu@email.com">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-input" id="regSenha" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirmar</label>
+        <input type="password" class="form-input" id="regConfirma" placeholder="••••••••">
+      </div>
+    </div>
+    <button class="btn-full" onclick="doRegister()">Criar Conta</button>
+    <div class="login-footer"><a href="index.html">← Voltar para a loja</a></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

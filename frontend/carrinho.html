@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho — Confeitaria Gomes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="headerMount"></div>
+
+<div style="margin-top:62px;max-width:600px;margin-left:auto;margin-right:auto;padding:3rem 2rem">
+  <h1 style="font-family:'Playfair Display',serif;color:var(--brown-deep);margin-bottom:2rem">🛒 Meu Carrinho</h1>
+  <div id="cartItems"></div>
+  <div class="cart-total-row">
+    <span class="cart-total-label">Total</span>
+    <span class="cart-total-value" id="cartTotal">R$ 0,00</span>
+  </div>
+  <button class="btn-full" id="btnCheckout" style="margin-top:1.2rem;display:none" onclick="openCheckout()">Finalizar Pedido →</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal" onclick="if(event.target.id==='checkoutModal')closeCheckout()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Finalizar Pedido</h3>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="steps">
+        <div class="step active" id="step1">Endereço</div>
+        <div class="step" id="step2">Pagamento</div>
+        <div class="step" id="step3">Confirmação</div>
+      </div>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+</div>
+
+<div id="footerMount"></div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/api.js"></script>
+<script src="js/carrinho.js"></script>
+</body>
+</html>

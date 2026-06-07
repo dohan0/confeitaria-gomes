@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Perfil — Confeitaria Gomes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .perfil-layout { display:grid; grid-template-columns:220px 1fr; gap:2rem; max-width:1000px; margin:0 auto; padding:3rem 2rem; }
+  .tab-nav { background:var(--white); border-radius:16px; padding:1rem; border:1px solid var(--cream-dark); height:fit-content; }
+  .tab-nav-btn { display:flex; align-items:center; gap:.6rem; width:100%; padding:.8rem 1rem; background:none; border:none; cursor:pointer; font-family:'Raleway',sans-serif; font-size:.8rem; color:var(--text-mid); border-radius:10px; transition:all .2s; text-align:left; }
+  .tab-nav-btn:hover { background:var(--cream); }
+  .tab-nav-btn.active { background:var(--brown-deep); color:var(--gold-light); }
+  .tab-content { background:var(--white); border-radius:16px; padding:1.8rem; border:1px solid var(--cream-dark); }
+  .tab-title { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--brown-deep); margin-bottom:1.5rem; }
+  .favs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1rem; }
+  @media(max-width:768px) { .perfil-layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<div style="margin-top:62px">
+  <div class="perfil-layout">
+    <!-- NAV -->
+    <div class="tab-nav">
+      <button class="tab-nav-btn" id="nav-perfil" onclick="showTab('perfil')">👤 Meu Perfil</button>
+      <button class="tab-nav-btn" id="nav-pedidos" onclick="showTab('pedidos')">📦 Pedidos</button>
+      <button class="tab-nav-btn" id="nav-favoritos" onclick="showTab('favoritos')">🤍 Favoritos</button>
+    </div>
+
+    <div>
+      <!-- PERFIL -->
+      <div class="tab-content tab-content" id="tab-perfil">
+        <div class="tab-title">Meu Perfil</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nome</label><input type="text" class="form-input" id="pNome"></div>
+          <div class="form-group"><label class="form-label">Telefone</label><input type="tel" class="form-input" id="pTelefone"></div>
+        </div>
+        <div class="form-group"><label class="form-label">E-mail</label><input type="email" class="form-input" id="pEmail" disabled></div>
+        <div class="form-group"><label class="form-label">Gênero</label><input type="text" class="form-input" id="pGenero"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Rua</label><input type="text" class="form-input" id="pRua"></div>
+          <div class="form-group"><label class="form-label">Número</label><input type="text" class="form-input" id="pNumero"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Bairro</label><input type="text" class="form-input" id="pBairro"></div>
+        <div style="border-top:1px solid var(--cream-dark);margin:1.2rem 0;padding-top:1.2rem">
+          <div class="tab-title" style="font-size:1rem;margin-bottom:1rem">Alterar Senha</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Senha Atual</label><input type="password" class="form-input" id="pSenhaAtual" placeholder="••••••••"></div>
+            <div class="form-group"><label class="form-label">Nova Senha</label><input type="password" class="form-input" id="pNovaSenha" placeholder="••••••••"></div>
+          </div>
+        </div>
+        <button class="btn-full" onclick="salvarPerfil()">Salvar Alterações</button>
+      </div>
+
+      <!-- PEDIDOS -->
+      <div class="tab-content" id="tab-pedidos" style="display:none">
+        <div class="tab-title">Meus Pedidos</div>
+        <div id="pedidosLista"></div>
+      </div>
+
+      <!-- FAVORITOS -->
+      <div class="tab-content" id="tab-favoritos" style="display:none">
+        <div class="tab-title">Meus Favoritos</div>
+        <div class="favs-grid" id="favoritosGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footerMount"></div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/api.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

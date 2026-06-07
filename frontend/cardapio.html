@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio — Confeitaria Gomes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .cardapio-hero {
+    margin-top:62px; padding:4rem 2rem 2rem;
+    background:linear-gradient(160deg,var(--brown-deep),var(--brown-dark));
+    text-align:center;
+  }
+  .cardapio-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.5rem); color:var(--cream); margin-bottom:.5rem; }
+  .cardapio-hero h1 em { color:var(--gold-light); font-style:italic; }
+  .cardapio-hero p { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--cream-dark); max-width:500px; margin:0 auto 2rem; }
+
+  /* FILTROS */
+  .filtros { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; padding:2rem; background:var(--white); border-bottom:1px solid var(--cream-dark); position:sticky; top:62px; z-index:100; }
+  .filtro-btn { padding:8px 20px; border-radius:20px; border:1.5px solid var(--cream-dark); background:var(--cream); cursor:pointer; font-family:'Raleway',sans-serif; font-size:.75rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-mid); transition:all .3s; }
+  .filtro-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .filtro-btn.active { background:var(--brown-deep); border-color:var(--brown-deep); color:var(--gold-light); }
+
+  /* BUSCA */
+  .busca-wrap { max-width:500px; margin:2rem auto 0; padding:0 2rem; }
+  .busca-input { width:100%; padding:12px 20px; border-radius:24px; border:1.5px solid var(--cream-dark); background:var(--cream); font-family:'Raleway',sans-serif; font-size:.9rem; outline:none; transition:border-color .3s; }
+  .busca-input:focus { border-color:var(--gold); }
+
+  /* CATEGORIA SECTION */
+  .cardapio-body { max-width:1200px; margin:0 auto; padding:3rem 2rem; }
+  .cat-section { margin-bottom:4rem; }
+  .cat-header { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; }
+  .cat-header-icon { font-size:2rem; }
+  .cat-header-title { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--brown-deep); font-weight:600; }
+  .cat-header-line { flex:1; height:1px; background:linear-gradient(to right, var(--gold), transparent); }
+  .cat-header-count { font-size:.72rem; color:var(--text-mid); letter-spacing:1.5px; text-transform:uppercase; }
+
+  /* PRODUTO LISTA */
+  .produto-lista { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+  .produto-item {
+    background:var(--white); border-radius:16px; border:1px solid var(--cream-dark);
+    display:flex; gap:1rem; align-items:center; padding:1rem;
+    transition:all .3s; cursor:pointer;
+  }
+  .produto-item:hover { border-color:var(--gold); box-shadow:0 8px 24px var(--shadow); transform:translateY(-2px); }
+  .produto-item-img { width:80px; height:80px; border-radius:12px; background:linear-gradient(135deg,var(--brown-deep),var(--brown-mid)); display:flex; align-items:center; justify-content:center; font-size:2.2rem; flex-shrink:0; overflow:hidden; }
+  .produto-item-img img { width:100%; height:100%; object-fit:cover; }
+  .produto-item-info { flex:1; min-width:0; }
+  .produto-item-nome { font-family:'Playfair Display',serif; font-weight:600; color:var(--brown-deep); font-size:.95rem; margin-bottom:.2rem; }
+  .produto-item-desc { font-family:'Cormorant Garamond',serif; font-size:.88rem; color:var(--text-mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .produto-item-stars { color:var(--gold); font-size:.7rem; margin:.3rem 0; }
+  .produto-item-footer { display:flex; align-items:center; justify-content:space-between; margin-top:.5rem; }
+  .produto-item-preco { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--brown-deep); font-weight:700; }
+
+  /* VAZIO */
+  .vazio { text-align:center; padding:4rem 2rem; color:var(--text-mid); }
+  .vazio-icon { font-size:3.5rem; margin-bottom:1rem; }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+
+<!-- HERO -->
+<div class="cardapio-hero">
+  <p style="font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold-light);font-style:italic;margin-bottom:.8rem">Tudo feito com amor</p>
+  <h1>Nosso <em>Cardápio</em></h1>
+  <p>Escolha seu favorito e adicione ao carrinho. Entregamos fresquinho na sua porta.</p>
+  <div class="busca-wrap">
+    <input type="text" class="busca-input" placeholder="Buscar no cardápio..." oninput="handleBusca(this.value)">
+  </div>
+</div>
+
+<!-- FILTROS -->
+<div class="filtros" id="filtrosWrap">
+  <button class="filtro-btn active" onclick="filtrar(null, this)">Todos</button>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="cardapio-body" id="cardapioBody">
+  <div class="vazio"><div class="vazio-icon">🍞</div><p>Carregando cardápio...</p></div>
+</div>
+
+<!-- MODAL DETALHE (reutilizado) -->
+<div class="modal-overlay" id="detalheModal" onclick="if(event.target.id==='detalheModal')closeModal('detalheModal')">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <h3 class="modal-title">Detalhes do Produto</h3>
+      <button class="modal-close" onclick="closeModal('detalheModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detalheContent"></div>
+  </div>
+</div>
+
+<div id="footerMount"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script>
+let todosProdutos = [];
+let todasCategorias = [];
+let categoriaFiltroAtual = null;
+let buscaAtual = '';
+let searchTimer = null;
+
+async function init() {
+  try {
+    todasCategorias = await api('/produtos/categorias/listar');
+    const data = await api('/produtos?limite=100');
+    todosProdutos = data.produtos || [];
+
+    // Monta botões de filtro
+    const filtros = document.getElementById('filtrosWrap');
+    filtros.innerHTML = `<button class="filtro-btn active" onclick="filtrar(null,this)">Todos</button>` +
+      todasCategorias.map(c =>
+        `<button class="filtro-btn" onclick="filtrar(${c.Id},this)">${EMOJI[c.Nome]||'🍰'} ${c.Nome}</button>`
+      ).join('');
+
+    renderCardapio();
+  } catch(e) {
+    document.getElementById('cardapioBody').innerHTML = '<div class="vazio"><div class="vazio-icon">⚠️</div><p>Erro ao carregar cardápio.</p></div>';
+  }
+}
+
+function filtrar(catId, btn) {
+  categoriaFiltroAtual = catId;
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCardapio();
+}
+
+function handleBusca(q) {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { buscaAtual = q; renderCardapio(); }, 300);
+}
+
+function renderCardapio() {
+  const body = document.getElementById('cardapioBody');
+  let lista = todosProdutos;
+
+  if (categoriaFiltroAtual) lista = lista.filter(p => p.CategoriaId == categoriaFiltroAtual);
+  if (buscaAtual) lista = lista.filter(p => p.Nome.toLowerCase().includes(buscaAtual.toLowerCase()) || (p.Descricao||'').toLowerCase().includes(buscaAtual.toLowerCase()));
+
+  if (!lista.length) {
+    body.innerHTML = '<div class="vazio"><div class="vazio-icon">🔍</div><p>Nenhum produto encontrado.</p></div>';
+    return;
+  }
+
+  // Agrupa por categoria
+  const cats = categoriaFiltroAtual
+    ? todasCategorias.filter(c => c.Id == categoriaFiltroAtual)
+    : todasCategorias;
+
+  body.innerHTML = cats.map(cat => {
+    const prods = lista.filter(p => p.CategoriaId == cat.Id);
+    if (!prods.length) return '';
+    return `
+      <div class="cat-section">
+        <div class="cat-header">
+          <span class="cat-header-icon">${EMOJI[cat.Nome]||'🍰'}</span>
+          <span class="cat-header-title">${cat.Nome}</span>
+          <div class="cat-header-line"></div>
+          <span class="cat-header-count">${prods.length} ite${prods.length>1?'ns':'m'}</span>
+        </div>
+        <div class="produto-lista">
+          ${prods.map(p => {
+            const nota = Math.round(p.MediaNota||0);
+            const emoji = EMOJI[p.Categoria]||'🎂';
+            return `
+              <div class="produto-item" onclick="openDetalhe(${p.Id})">
+                <div class="produto-item-img">
+                  ${p.ImagemPrincipal ? `<img src="http://localhost:3000${p.ImagemPrincipal}" onerror="this.parentElement.innerHTML='${emoji}'">` : emoji}
+                </div>
+                <div class="produto-item-info">
+                  <div class="produto-item-nome">${p.Nome}</div>
+                  <div class="produto-item-desc">${p.Descricao||''}</div>
+                  <div class="produto-item-stars">${'★'.repeat(nota)}${'☆'.repeat(5-nota)} <span style="color:var(--text-mid);font-size:.68rem">(${p.TotalAvaliacoes})</span></div>
+                  <div class="produto-item-footer">
+                    <span class="produto-item-preco">R$ ${parseFloat(p.Preco).toFixed(2).replace('.',',')}</span>
+                    <button class="btn-add" onclick="event.stopPropagation();addToCart(${p.Id})">+</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function addToCart(id) {
+  if (!isLoggedIn()) { window.location.href='login.html'; return; }
+  try {
+    await api('/carrinho/itens', { method:'POST', body:JSON.stringify({produtoId:id,quantidade:1}) });
+    showToast('🛒','Adicionado ao carrinho!');
+    updateBadges();
+  } catch(err) { showToast('⚠️', err.message); }
+}
+
+async function openDetalhe(id) {
+  try {
+    const p = await api(`/produtos/${id}`);
+    const emoji = EMOJI[p.Categoria]||'🎂';
+    const nota = Math.round(p.MediaNota||0);
+    document.getElementById('detalheContent').innerHTML = `
+      <div style="height:200px;background:linear-gradient(160deg,var(--brown-deep),var(--brown-mid));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:5rem;margin-bottom:1.2rem">
+        ${p.imagens?.length ? `<img src="http://localhost:3000${p.imagens[0].Url_Imagem}" style="width:100%;height:100%;object-fit:cover;border-radius:16px">` : emoji}
+      </div>
+      <div style="font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem">${p.Categoria}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown-deep);font-weight:600;margin-bottom:.6rem">${p.Nome}</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">${p.Descricao}</div>
+      <div style="color:var(--gold);margin-bottom:1.2rem">${'★'.repeat(nota)}${'☆'.repeat(5-nota)}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem">
+        <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown-deep);font-weight:700">R$ ${parseFloat(p.Preco).toFixed(2).replace('.',',')}</div>
+        <div style="display:flex;align-items:center;gap:.8rem">
+          <button onclick="alterarQtd(-1)" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--cream-dark);background:var(--cream);cursor:pointer">−</button>
+          <span id="detalheQty" style="font-weight:700;min-width:20px;text-align:center">1</span>
+          <button onclick="alterarQtd(1)" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--cream-dark);background:var(--cream);cursor:pointer">+</button>
+        </div>
+      </div>
+      <button class="btn-full" onclick="addToCartQtd(${p.Id})">Adicionar ao Carrinho</button>`;
+    document.getElementById('detalheModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  } catch(e) { showToast('⚠️','Erro ao carregar produto'); }
+}
+
+function alterarQtd(delta) {
+  const el = document.getElementById('detalheQty');
+  if (el) el.textContent = Math.max(1, parseInt(el.textContent) + delta);
+}
+
+async function addToCartQtd(id) {
+  if (!isLoggedIn()) { window.location.href='login.html'; return; }
+  const qty = parseInt(document.getElementById('detalheQty')?.textContent || 1);
+  try {
+    await api('/carrinho/itens', { method:'POST', body:JSON.stringify({produtoId:id,quantidade:qty}) });
+    showToast('🛒',`${qty}x adicionado ao carrinho!`);
+    updateBadges();
+    closeModal('detalheModal');
+  } catch(err) { showToast('⚠️', err.message); }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+renderHeader('cardapio');
+renderFooter();
+init();
+</script>
+</body>
+</html>
